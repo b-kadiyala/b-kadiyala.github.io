@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4GPCGBD16V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4GPCGBD16V');
+</script>  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharadwaj Kadiyala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #1F2A44;
+    --accent-hover: #3A4A6B;
+    --text: #2A2A2A;
+    --text-muted: #6B6B6B;
+    --rule: #E5E5E5;
+    --bg: #FFFFFF;
+    --bg-soft: #F6F4F0;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Table of contents: hanging left sidebar on wide screens, compact top bar on narrow ones */
+  nav.toc {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--rule);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .toc-name {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--accent);
+    letter-spacing: 0.01em;
+  }
+  .toc-links, .toc-sub { list-style: none; margin: 0; padding: 0; }
+  .toc-links { display: flex; gap: 16px; }
+  .toc-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .toc-links a:hover, .toc-links a.active { color: var(--accent); }
+  .toc-sub { display: none; }
+
+  @media (min-width: 1000px) {
+    nav.toc {
+      position: fixed;
+      top: 88px;
+      left: max(28px, calc(50vw - 360px - 236px));
+      width: 196px;
+      display: block;
+      padding: 0;
+      background: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom: none;
+    }
+    .toc-name {
+      font-size: 17px;
+      line-height: 1.35;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .toc-links { display: block; }
+    .toc-links a {
+      display: block;
+      padding: 7px 0 7px 14px;
+      border-left: 2px solid var(--rule);
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    .toc-links a:hover { border-left-color: var(--accent-hover); }
+    .toc-links a.active {
+      border-left-color: var(--accent);
+      font-weight: 600;
+    }
+    /* Research opens into its three categories on hover, keyboard focus, or while that section is on screen */
+    .toc-sub {
+      display: block;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+    }
+    .has-sub:hover .toc-sub,
+    .has-sub:focus-within .toc-sub,
+    .has-sub.open .toc-sub { max-height: 140px; }
+    .toc-sub a {
+      padding: 5px 0 5px 30px;
+      font-size: 14px;
+      font-weight: 400;
+    }
+    .toc-sub a.active { font-weight: 600; }
+    main {
+      margin-left: max(256px, calc((100% - 720px) / 2)) !important;
+      margin-right: auto !important;
+    }
+    section { scroll-margin-top: 32px !important; }
+    #research h3 { scroll-margin-top: 32px !important; }
+  }
+
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 80px 32px 120px;
+  }
+
+  /* Header block */
+  .hero {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 40px;
+    align-items: start;
+    margin-bottom: 80px;
+  }
+  .photo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d9d4c8 0%, #b8b0a0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.85);
+    font-family: 'Lora', serif;
+    font-size: 56px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    box-shadow: 0 4px 20px rgba(31, 42, 68, 0.08);
+    object-fit: cover;
+  }
+  .hero h1 {
+    font-family: 'Lora', serif;
+    font-size: 38px;
+    font-weight: 500;
+    color: var(--accent);
+    margin: 0 0 12px 0;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .hero .title {
+    font-size: 16px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .hero .affil {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+  .hero .affil a { color: var(--text-muted); border-bottom: 1px solid var(--rule); }
+  .hero .contact {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 18px;
+  }
+  .quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .quick-links a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s;
+  }
+  .quick-links a:hover { border-bottom-color: var(--accent); }
+  .quick-links .sep { color: #C4C0B8; }
+
+  /* Sections */
+  section {
+    margin-bottom: 80px;
+    scroll-margin-top: 80px;
+  }
+  h2 {
+    font-family: 'Lora', serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--accent);
+    margin: 0 0 24px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+    letter-spacing: -0.005em;
+  }
+  h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin: 36px 0 16px 0;
+  }
+  h3:first-child { margin-top: 0; }
+  /* Research sub-section dividers (Under Revision / Working Papers / Publications) */
+  #research h3 {
+    font-family: 'Lora', serif;
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: none;
+    letter-spacing: 0;
+    margin: 52px 0 22px 0;
+    padding: 8px 14px;
+    background: var(--bg-soft);
+    border-left: 4px solid var(--accent);
+    scroll-margin-top: 80px;
+  }
+
+  p { margin: 0 0 16px 0; }
+
+  a { color: var(--accent); }
+  a:hover { color: var(--accent-hover); }
+
+  /* News list */
+  .news {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .news li {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 18px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 16px;
+  }
+  .news li:last-child { border-bottom: none; }
+  /* Scrollable news list: newest items first, older ones reached by scrolling */
+  .news {
+    max-height: 340px;
+    overflow-y: scroll;
+    padding-right: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: #B5B5B5 var(--bg-soft);
+  }
+  .news::-webkit-scrollbar { width: 8px; }
+  .news::-webkit-scrollbar-track { background: var(--bg-soft); border-radius: 4px; }
+  .news::-webkit-scrollbar-thumb { background: #B5B5B5; border-radius: 4px; }
+  .news::-webkit-scrollbar-thumb:hover { background: var(--accent-hover); }
+  .news .date {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding-top: 2px;
+  }
+  .news em { color: var(--text-muted); }
+
+  /* Publications */
+  .pub-year {
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--accent);
+    margin: 32px 0 14px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .pub-year:first-of-type { margin-top: 0; }
+  .pub {
+    margin-bottom: 22px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .pub .title {
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .pub .meta {
+    color: var(--text);
+  }
+  .pub em { font-style: italic; }
+  .pub .links, .working-paper .links {
+    display: inline;
+    margin-left: 4px;
+    white-space: nowrap;
+    font-size: 16px;
+    color: var(--text-muted);
+  }
+  .pub .links a, .working-paper .links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  .pub .links a:hover, .working-paper .links a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .pub .links a.doi, .working-paper .links a.doi,
+  .pub .links a.ssrn, .working-paper .links a.ssrn {
+    font-weight: 700;
+    border-bottom: none;
+  }
+  .pub .links a.doi, .working-paper .links a.doi { color: #1565D8; }
+  .pub .links a.ssrn, .working-paper .links a.ssrn { color: #1E8E3E; }
+  .pub .links a.doi:hover, .working-paper .links a.doi:hover,
+  .pub .links a.ssrn:hover, .working-paper .links a.ssrn:hover { text-decoration: underline; }
+  .pub .award, .working-paper .award {
+    display: block;
+    margin-top: 6px;
+    padding-left: 12px;
+    border-left: 2px solid #C9B870;
+    font-size: 16px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  /* Working papers */
+  .working-paper {
+    margin-bottom: 24px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .working-paper .title {
+    color: var(--accent);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .working-paper .meta {
+    color: var(--text-muted);
+    font-size: 16px;
+  }
+
+  /* Teaching */
+  .teaching-block {
+    margin-bottom: 28px;
+  }
+  .teaching-block .institution {
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .course {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    font-size: 16px;
+  }
+  .course:last-child { border-bottom: none; }
+  .course .term {
+    color: var(--text-muted);
+    font-size: 16px;
+  }
+
+  /* Service */
+  .service-block { margin-bottom: 24px; font-size: 16px; }
+  .service-block ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .service-block ul li {
+    padding: 6px 0;
+    color: var(--text);
+  }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    main { padding: 48px 24px 80px; }
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      text-align: center;
+    }
+    .photo { margin: 0 auto; width: 140px; height: 140px; font-size: 44px; }
+    .hero h1 { font-size: 30px; }
+    .quick-links { justify-content: center; }
+    .toc-links { gap: 14px; }
+    .toc-links a { font-size: 13px; }
+    .news li { grid-template-columns: 1fr; gap: 4px; }
+    .news .date { font-size: 12px; }
+    h2 { font-size: 22px; }
+    .course { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="toc" aria-label="Table of contents">
+  <div class="toc-name">Bharadwaj Kadiyala</div>
+  <ul class="toc-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#news">News</a></li>
+    <li class="has-sub">
+      <a href="#research">Research</a>
+      <ul class="toc-sub">
+        <li><a href="#under-revision">Under Revision</a></li>
+        <li><a href="#working-papers">Working Papers</a></li>
+        <li><a href="#publications">Publications</a></li>
+      </ul>
+    </li>
+    <li><a href="#teaching">Teaching</a></li>
+    <li><a href="#service">Service</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- HERO / HEADER -->
+  <header class="hero" id="about">
+    <img class="photo" src="pic4.JPG" alt="Bharadwaj Kadiyala">
+    <div>
+      <h1>Bharadwaj Kadiyala</h1>
+      <div class="title">Assistant Professor of Operations &amp; Information Systems</div>
+      <div class="affil"><a href="https://eccles.utah.edu/">David Eccles School of Business</a> · University of Utah</div>
+      <div class="contact">
+        1655 Campus Center Dr., SFEBB 7235<br>
+        Salt Lake City, UT 84112<br>
+        bkadiyala [at] eccles [dot] utah [dot] edu
+      </div>
+      <div class="quick-links">
+        <a href="Bharadwaj-CV-Aug2026.pdf">CV</a>
+        <span class="sep">·</span>
+        <a href="https://scholar.google.com/citations?user=_g2QgMAAAAAJ&hl=en">Google Scholar</a>
+        <span class="sep">·</span>
+        <a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=2882810">SSRN</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section>
+    <p>I am an Assistant Professor of Operations and Information Systems at the David Eccles School of Business, University of Utah. My research examines the interplay between learning and economic incentives through an operational lens, with applications across traditional supply chains and content platforms.</p>
+    <p>Before joining Utah, I completed my PhD at the Naveen Jindal School of Management, University of Texas at Dallas, and served as an Assistant Professor at the Hong Kong University of Science and Technology from 2017 to 2019.</p>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news">
+    <h2>News</h2>
+    <ul class="news">
+      <li>
+        <span class="date">2027</span>
+        <span>"Content Moderation Under Competition" invited for presentation at the Conference on the Digital Economy, Indian School of Business (scheduled 2027).</span>
+      </li>
+      <li>
+        <span class="date">2026</span>
+        <span>"Content Moderation Under Competition" invited for presentation at the Online Research Seminar on Digital Businesses, Questrom School of Business, Boston University (December 2026).</span>
+      </li>
+      <li>
+        <span class="date">2026</span>
+        <span>"A System for Dynamically Tracking Content Moderation on Reddit" published in the Proceedings of ACL 2026 (System Demonstrations).</span>
+      </li>
+      <li>
+        <span class="date">2026</span>
+        <span>Presenting "Content Moderation Under Competition" at the 2026 RMP Conference, Ann Arbor.</span>
+      </li>
+      <li>
+        <span class="date">2025</span>
+        <span>"Learning from Consideration Sets" invited for presentation at the 2025 MSOM Conference.</span>
+      </li>
+      <li>
+        <span class="date">2024</span>
+        <span>"Dual Value of Delayed Incentives" published in <em>Manufacturing &amp; Service Operations Management</em>.</span>
+      </li>
+      <li>
+        <span class="date">2024</span>
+        <span>"Social Learning and Content Quality Under Polarization" published in <em>Manufacturing &amp; Service Operations Management</em>.</span>
+      </li>
+      <li>
+        <span class="date">2023</span>
+        <span>First Place, INFORMS Service Science Best Cluster Paper Competition.</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <h2>Research</h2>
+    <p>My current work on content platforms studies how user incentives shape the consumption and generation of content, the role platforms play in information dissemination, and content moderation. Earlier work investigates learning and incentive problems in inventory management and retail operations.</p>
+
+    <h3 id="under-revision">Under Revision</h3>
+
+    <div class="working-paper">
+      <span class="title">Content Moderation under Competition: Spillovers, Advertising, and Liability.</span>
+      <span class="meta">with <a href="https://sites.google.com/site/woonams/Home">W. Hwang</a>. <strong>Major revision</strong> at <em>Management Science</em>.</span>
+      <span class="links">
+        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7145361" class="ssrn">[SSRN]</a>
+      </span>
+    </div>
+
+    <div class="working-paper">
+      <span class="title">Learning from Consideration Sets: Blackwell Sufficiency and Dynamic Assortments.</span>
+      <span class="meta">with <a href="https://gufaculty360.georgetown.edu/s/contact/00336000014TUn4AAG/canan-ulu">C. Ulu</a> and <a href="https://dorotheehonhon.com/">D. Honhon</a>. <strong>Major revision</strong> at <em>M&amp;SOM</em>.</span>
+      <span class="links">
+        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6539818" class="ssrn">[SSRN]</a>
+      </span>
+      <span class="award">Finalist, 2017 POMS College of SCM Student Paper Competition.</span>
+    </div>
+
+    <h3 id="working-papers">Working Papers</h3>
+
+    <div class="working-paper">
+      <span class="title">AI Adoption Games.</span>
+      <span class="meta">with <a href="https://profiles.faculty.utah.edu/u0713434">M. Goyal</a>. <em>Draft under preparation.</em></span>
+    </div>
+
+    <div class="working-paper">
+      <span class="title">Poisson Disorder Problem with Continuous Control of Costly Observations.</span>
+      <span class="meta">with <a href="http://sdayanik.bilkent.edu.tr/">S. Dayanik</a>.</span>
+    </div>
+
+    <h3 id="publications">Publications</h3>
+
+    <div class="pub">
+      <span class="title">A System for Dynamically Tracking Content Moderation on Reddit.</span>
+      <span class="meta">Baker, G. A., and B. Kadiyala. <em>Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 3: System Demonstrations)</em>, 428–435.</span>
+      <span class="links">
+        <a href="https://doi.org/10.18653/v1/2026.acl-demo.42" class="doi">[DOI]</a> <a href="https://aclanthology.org/2026.acl-demo.42/">[ACL Anthology]</a>
+      </span>
+    </div>
+
+    <div class="pub">
+      <span class="title">Social Learning and Content Quality Under Polarization.</span>
+      <span class="meta">Kadiyala, B., and D. Shin. <em>Manufacturing &amp; Service Operations Management</em>, 26(6): 2237–2255.</span>
+      <span class="links">
+        <a href="https://doi.org/10.1287/msom.2022.0533" class="doi">[DOI]</a> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3916284" class="ssrn">[SSRN]</a>
+      </span>
+      <span class="award">First Place, 2023 INFORMS Service Science Best Cluster Paper Competition.</span>
+    </div>
+
+    <div class="pub">
+      <span class="title">Dual Value of Delayed Incentives: An Empirical Investigation of Gift Card Promotions.</span>
+      <span class="meta">Kadiyala, B., Ö. Özer, and A. S. Şimşek. <em>Manufacturing &amp; Service Operations Management</em>, 26(5): 1806–1825.</span>
+      <span class="links">
+        <a href="https://doi.org/10.1287/msom.2022.0218" class="doi">[DOI]</a> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3499711" class="ssrn">[SSRN]</a>
+      </span>
+    </div>
+
+    <div class="pub">
+      <span class="title">Information and Incentives in Inventory Management Models.</span>
+      <span class="meta">Kadiyala, B., H. Lee, and Ö. Özer. In J.-S. Song (Ed.), <em>Research Handbook on Inventory Management</em>, Edward Elgar Publishing. <em>Book chapter.</em></span>
+      <span class="links">
+        <a href="https://doi.org/10.4337/9781800377103.00020" class="doi">[DOI]</a> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5035152" class="ssrn">[SSRN]</a>
+      </span>
+    </div>
+
+    <div class="pub">
+      <span class="title">Predicting Transaction Outcomes Under Customized Pricing with Discretion: A Structural Estimation Approach.</span>
+      <span class="meta">Kadiyala, B., R. Phillips, A. S. Şimşek, and G. van Ryzin. <em>Production and Operations Management</em>, 32(6): 1654–1673.</span>
+      <span class="links">
+        <a href="https://doi.org/10.1111/poms.13931" class="doi">[DOI]</a> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3912853" class="ssrn">[SSRN]</a>
+      </span>
+    </div>
+
+    <div class="pub">
+      <span class="title">Data-Driven Approaches to Targeting Promotion E-mails: The Case of Delayed Incentives.</span>
+      <span class="meta">Kadiyala, B., Ö. Özer, and A. S. Şimşek. <em>Production and Operations Management</em>, 30(3): 766–782.</span>
+      <span class="links">
+        <a href="https://doi.org/10.1111/poms.13316" class="doi">[DOI]</a> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3712428" class="ssrn">[SSRN]</a>
+      </span>
+    </div>
+
+    <div class="pub">
+      <span class="title">A Mechanism Design Approach to Vendor Managed Inventory.</span>
+      <span class="meta">Kadiyala, B., Ö. Özer, and A. Bensoussan. <em>Management Science</em>, 66(6): 2628–2652.</span>
+      <span class="links">
+        <a href="https://doi.org/10.1287/mnsc.2019.3297" class="doi">[DOI]</a> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3117872" class="ssrn">[SSRN]</a>
+      </span>
+    </div>
+  </section>
+
+  <!-- TEACHING -->
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <p>I currently teach analytical decision models (introductory operations research) and statistics and predictive analytics in the Master of Science in Business Analytics (MSBA) program at the David Eccles School of Business.</p>
+
+    <div class="teaching-block">
+      <div class="institution">University of Utah · David Eccles School of Business</div>
+      <div class="course">
+        <span>Analytical Decision Models I &amp; II (OSC 6610 / OIS 6611)</span>
+        <span class="term">Spring 2020–2026; Fall 2026–present</span>
+      </div>
+      <div class="course">
+        <span>Statistics and Predictive Analytics (IS 6489)</span>
+        <span class="term">Spring 2020–2026; Fall 2026–present</span>
+      </div>
+    </div>
+
+    <div class="teaching-block">
+      <div class="institution">Hong Kong University of Science and Technology</div>
+      <div class="course">
+        <span>Operations Management</span>
+        <span class="term">Spring 2018, Fall 2018</span>
+      </div>
+    </div>
+
+    <div class="teaching-block">
+      <div class="institution">UT Dallas · Naveen Jindal School of Management</div>
+      <div class="course">
+        <span>Operations Management</span>
+        <span class="term">Fall 2015</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE -->
+  <section id="service">
+    <h2>Service</h2>
+
+    <div class="service-block">
+      <h3>Editorial &amp; Refereeing</h3>
+      <p>Referee: <em>Management Science</em>, <em>Manufacturing &amp; Service Operations Management</em>, <em>Operations Research</em>, <em>Production and Operations Management</em>, <em>Naval Research Logistics</em>, <em>MSOM SiG</em>.</p>
+    </div>
+
+    <div class="service-block">
+      <h3>Conference Roles</h3>
+      <ul>
+        <li>Session chair, INFORMS Annual Meeting (2019–2024)</li>
+        <li>Session chair, POMS Annual Conference (2019, 2020)</li>
+        <li>Session chair, 15th Utah Winter Operations Conference (2022)</li>
+        <li>Session chair, INFORMS International Conference (2018)</li>
+        <li>Organizing committee (Academic), MSOM Conference, Dallas (2018)</li>
+      </ul>
+    </div>
+
+    <div class="service-block">
+      <h3>Paper Competition Judging</h3>
+      <ul>
+        <li>INFORMS BOM Best Working Paper Competition (2023)</li>
+        <li>MSOM Student Paper Competition (2018)</li>
+        <li>POMS-HK Student Paper Competition (2018)</li>
+      </ul>
+    </div>
+
+    <div class="service-block">
+      <h3>Memberships</h3>
+      <p>INFORMS · MSOM · POMS · Phi Kappa Phi</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// Table of contents: highlight the section on screen and keep Research expanded while reading it
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+  var items = links.map(function (a) {
+    return { a: a, el: document.getElementById(a.getAttribute('href').slice(1)), sub: !!a.closest('.toc-sub') };
+  }).filter(function (i) { return i.el; });
+  var research = document.querySelector('nav.toc .has-sub');
+  function update() {
+    var line = 140, top = null, sub = null;
+    items.forEach(function (i) {
+      if (i.el.getBoundingClientRect().top <= line) { if (i.sub) sub = i; else top = i; }
+    });
+    if (!top) top = items[0];
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      top = items.filter(function (i) { return !i.sub; }).pop(); sub = null;
+    }
+    var inResearch = top && top.a.getAttribute('href') === '#research';
+    if (!inResearch) sub = null;
+    items.forEach(function (i) { i.a.classList.toggle('active', i === top || i === sub); });
+    if (research) research.classList.toggle('open', !!inResearch);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>
