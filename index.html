@@ -64,7 +64,7 @@
     color: var(--accent);
     letter-spacing: 0.01em;
   }
-  .toc-links, .toc-sub { list-style: none; margin: 0; padding: 0; }
+  .toc-links, .toc-sub, .toc-ext { list-style: none; margin: 0; padding: 0; }
   .toc-links { display: flex; gap: 16px; }
   .toc-links a {
     color: var(--text-muted);
@@ -74,7 +74,7 @@
     transition: color 0.15s ease, border-color 0.15s ease;
   }
   .toc-links a:hover, .toc-links a.active { color: var(--accent); }
-  .toc-sub { display: none; }
+  .toc-sub, .toc-ext { display: none; }
 
   @media (min-width: 1000px) {
     nav.toc {
@@ -90,7 +90,7 @@
       border-bottom: none;
     }
     .toc-name {
-      font-size: 17px;
+      font-size: 21px;
       line-height: 1.35;
       padding-bottom: 14px;
       margin-bottom: 14px;
@@ -109,7 +109,7 @@
       border-left-color: var(--accent);
       font-weight: 600;
     }
-    /* Research opens into its three categories on hover, keyboard focus, or while that section is on screen */
+    /* Research, Teaching and Service open into their sub-sections on hover, keyboard focus, or while that section is on screen */
     .toc-sub {
       display: block;
       max-height: 0;
@@ -118,19 +118,23 @@
     }
     .has-sub:hover .toc-sub,
     .has-sub:focus-within .toc-sub,
-    .has-sub.open .toc-sub { max-height: 140px; }
-    .toc-sub a {
+    .has-sub.open .toc-sub { max-height: 200px; }
+    .toc-sub a, .toc-ext a {
       padding: 5px 0 5px 30px;
       font-size: 14px;
       font-weight: 400;
     }
+    /* CV / Google Scholar / SSRN sit under About in the sidebar; the header copy is only for narrow screens */
+    .toc-ext { display: block; }
+    .toc-ext a { color: var(--accent); font-weight: 500; }
+    .hero .quick-links { display: none; }
     .toc-sub a.active { font-weight: 600; }
     main {
       margin-left: max(256px, calc((100% - 720px) / 2)) !important;
       margin-right: auto !important;
     }
     section { scroll-margin-top: 32px !important; }
-    #research h3 { scroll-margin-top: 32px !important; }
+    #research h3, #teaching h3, #service h3 { scroll-margin-top: 32px !important; }
   }
 
   main {
@@ -145,7 +149,7 @@
     grid-template-columns: 180px 1fr;
     gap: 40px;
     align-items: start;
-    margin-bottom: 80px;
+    margin-bottom: 40px;
   }
   .photo {
     width: 180px;
@@ -209,17 +213,17 @@
 
   /* Sections */
   section {
-    margin-bottom: 80px;
+    margin-bottom: 44px;
     scroll-margin-top: 80px;
   }
   h2 {
     font-family: 'Lora', serif;
-    font-size: 26px;
-    font-weight: 500;
+    font-size: 32px;
+    font-weight: 600;
     color: var(--accent);
     margin: 0 0 24px 0;
     padding-bottom: 12px;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: 2px solid var(--accent);
     letter-spacing: -0.005em;
   }
   h3 {
@@ -232,20 +236,23 @@
     margin: 36px 0 16px 0;
   }
   h3:first-child { margin-top: 0; }
-  /* Research sub-section dividers (Under Revision / Working Papers / Publications) */
-  #research h3 {
+  /* Sub-section dividers, shared by Research, Teaching and Service */
+  #research h3, #teaching h3, #service h3 {
     font-family: 'Lora', serif;
-    font-size: 21px;
+    font-size: 18px;
     font-weight: 600;
     color: var(--accent);
     text-transform: none;
     letter-spacing: 0;
-    margin: 52px 0 22px 0;
-    padding: 8px 14px;
+    margin: 44px 0 18px 0;
+    padding: 5px 12px;
     background: var(--bg-soft);
-    border-left: 4px solid var(--accent);
+    border-left: 3px solid var(--accent-hover);
     scroll-margin-top: 80px;
   }
+
+  #service h2 + .service-block h3 { margin-top: 28px; }
+  .memberships { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 16px; }
 
   p { margin: 0 0 16px 0; }
 
@@ -417,7 +424,7 @@
     .toc-links a { font-size: 13px; }
     .news li { grid-template-columns: 1fr; gap: 4px; }
     .news .date { font-size: 12px; }
-    h2 { font-size: 22px; }
+    h2 { font-size: 26px; }
     .course { grid-template-columns: 1fr; gap: 2px; }
   }
 </style>
@@ -427,7 +434,14 @@
 <nav class="toc" aria-label="Table of contents">
   <div class="toc-name">Bharadwaj Kadiyala</div>
   <ul class="toc-links">
-    <li><a href="#about">About</a></li>
+    <li>
+      <a href="#about">About</a>
+      <ul class="toc-ext">
+        <li><a href="Bharadwaj-CV-Aug2026.pdf">CV</a></li>
+        <li><a href="https://scholar.google.com/citations?user=_g2QgMAAAAAJ&hl=en">Google Scholar</a></li>
+        <li><a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=2882810">SSRN</a></li>
+      </ul>
+    </li>
     <li><a href="#news">News</a></li>
     <li class="has-sub">
       <a href="#research">Research</a>
@@ -437,8 +451,22 @@
         <li><a href="#publications">Publications</a></li>
       </ul>
     </li>
-    <li><a href="#teaching">Teaching</a></li>
-    <li><a href="#service">Service</a></li>
+    <li class="has-sub">
+      <a href="#teaching">Teaching</a>
+      <ul class="toc-sub">
+        <li><a href="#teaching-utah">Utah</a></li>
+        <li><a href="#teaching-hkust">HKUST</a></li>
+        <li><a href="#teaching-utd">UT Dallas</a></li>
+      </ul>
+    </li>
+    <li class="has-sub">
+      <a href="#service">Service</a>
+      <ul class="toc-sub">
+        <li><a href="#service-refereeing">Refereeing</a></li>
+        <li><a href="#service-conferences">Conference Roles</a></li>
+        <li><a href="#service-judging">Judging</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
 
@@ -613,9 +641,9 @@
     <p>I currently teach analytical decision models (introductory operations research) and statistics and predictive analytics in the Master of Science in Business Analytics (MSBA) program at the David Eccles School of Business.</p>
 
     <div class="teaching-block">
-      <div class="institution">University of Utah · David Eccles School of Business</div>
+      <h3 id="teaching-utah">University of Utah · David Eccles School of Business</h3>
       <div class="course">
-        <span>Analytical Decision Models I &amp; II (OSC 6610 / OIS 6611)</span>
+        <span>Analytical Decision Models I &amp; II (OSC 6610 / OSC 6611)</span>
         <span class="term">Spring 2020–2026; Fall 2026</span>
       </div>
       <div class="course">
@@ -625,7 +653,7 @@
     </div>
 
     <div class="teaching-block">
-      <div class="institution">Hong Kong University of Science and Technology</div>
+      <h3 id="teaching-hkust">Hong Kong University of Science and Technology</h3>
       <div class="course">
         <span>Operations Management</span>
         <span class="term">Spring 2018, Fall 2018</span>
@@ -633,7 +661,7 @@
     </div>
 
     <div class="teaching-block">
-      <div class="institution">UT Dallas · Naveen Jindal School of Management</div>
+      <h3 id="teaching-utd">UT Dallas · Naveen Jindal School of Management</h3>
       <div class="course">
         <span>Operations Management</span>
         <span class="term">Fall 2015</span>
@@ -646,12 +674,12 @@
     <h2>Service</h2>
 
     <div class="service-block">
-      <h3>Editorial &amp; Refereeing</h3>
-      <p>Referee: <em>Management Science</em>, <em>Manufacturing &amp; Service Operations Management</em>, <em>Operations Research</em>, <em>Production and Operations Management</em>, <em>Naval Research Logistics</em>, <em>MSOM SiG</em>.</p>
+      <h3 id="service-refereeing">Editorial &amp; Refereeing</h3>
+      <p>Referee: <em>Management Science</em>, <em>Manufacturing &amp; Service Operations Management</em>, <em>Operations Research</em>, <em>Information Systems Research</em>, <em>Production and Operations Management</em>, <em>Naval Research Logistics</em>, <em>MSOM SiG</em>.</p>
     </div>
 
     <div class="service-block">
-      <h3>Conference Roles</h3>
+      <h3 id="service-conferences">Conference Roles</h3>
       <ul>
         <li>Session chair, INFORMS Annual Meeting (2019–2024)</li>
         <li>Session chair, POMS Annual Conference (2019, 2020)</li>
@@ -662,7 +690,7 @@
     </div>
 
     <div class="service-block">
-      <h3>Paper Competition Judging</h3>
+      <h3 id="service-judging">Paper Competition Judging</h3>
       <ul>
         <li>INFORMS BOM Best Working Paper Competition (2023)</li>
         <li>MSOM Student Paper Competition (2018)</li>
@@ -670,35 +698,31 @@
       </ul>
     </div>
 
-    <div class="service-block">
-      <h3>Memberships</h3>
-      <p>INFORMS · MSOM · POMS · Phi Kappa Phi</p>
-    </div>
+    <p class="memberships"><strong>Memberships:</strong> INFORMS · MSOM · POMS · Phi Kappa Phi</p>
   </section>
 
 </main>
 
 <script>
-// Table of contents: highlight the section on screen and keep Research expanded while reading it
+// Table of contents: highlight the section on screen and keep its sub-sections expanded while reading it
 (function () {
   var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
   var items = links.map(function (a) {
-    return { a: a, el: document.getElementById(a.getAttribute('href').slice(1)), sub: !!a.closest('.toc-sub') };
+    var subList = a.closest('.toc-sub');
+    return { a: a, el: document.getElementById(a.getAttribute('href').slice(1)), sub: !!subList, group: a.closest('.has-sub') };
   }).filter(function (i) { return i.el; });
-  var research = document.querySelector('nav.toc .has-sub');
+  var groups = Array.prototype.slice.call(document.querySelectorAll('nav.toc .has-sub'));
   function update() {
     var line = 140, top = null, sub = null;
-    items.forEach(function (i) {
-      if (i.el.getBoundingClientRect().top <= line) { if (i.sub) sub = i; else top = i; }
-    });
+    var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    items.forEach(function (i) { if (!i.sub && i.el.getBoundingClientRect().top <= line) top = i; });
     if (!top) top = items[0];
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-      top = items.filter(function (i) { return !i.sub; }).pop(); sub = null;
-    }
-    var inResearch = top && top.a.getAttribute('href') === '#research';
-    if (!inResearch) sub = null;
+    if (atBottom) top = items.filter(function (i) { return !i.sub; }).pop();
+    items.forEach(function (i) {
+      if (i.sub && i.group === top.group && (atBottom || i.el.getBoundingClientRect().top <= line)) sub = i;
+    });
     items.forEach(function (i) { i.a.classList.toggle('active', i === top || i === sub); });
-    if (research) research.classList.toggle('open', !!inResearch);
+    groups.forEach(function (g) { g.classList.toggle('open', g === top.group); });
   }
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
